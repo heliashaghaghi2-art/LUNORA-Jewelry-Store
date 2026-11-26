@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | LUNORA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .admin-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #c49a6c;
+        }
+
+        .admin-section {
+            margin-bottom: 45px;
+        }
+
+        .product-form-container,
+        .orders-table-container {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+        }
+
+        .product-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #c49a6c;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-product-button {
+            grid-column: 1 / -1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #c49a6c;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-product-button:hover {
+            background: #a77c50;
+        }
+
+        .submit-product-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .cancel-edit-button {
+            background: #777;
+        }
+
+        .cancel-edit-button:hover {
+            background: #555;
+        }
+
+        .form-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success-message {
+            color: #247a3d;
+            background: #e8f5e9;
+        }
+
+        .form-error-message {
+            color: #c62828;
+            background: #ffebee;
+        }
+
+        .orders-table-container {
+            overflow-x: auto;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            min-width: 650px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table th {
+            background: #2c2c2c;
+            color: #fff;
+        }
+
+        .orders-table tr:hover {
+            background: #f9f5f0;
+        }
+
+        .loading-message,
+        .error-message,
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .error-message {
+            color: #d32f2f;
+        }
+
+        .search-box {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .search-box input:focus,
+        .search-box select:focus {
+            border-color: #c49a6c;
+        }
+
+        .action-button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #c49a6c;
+            color: white;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .3s;
+            margin: 3px;
+        }
+
+        .action-button:hover {
+            background: #a77c50;
+        }
+
+        .delete-button {
+            background: #c94c4c;
+        }
+
+        .delete-button:hover {
+            background: #a83232;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .stock-available {
+            background: #e8f5e9;
+            color: #247a3d;
+        }
+
+        .stock-low {
+            background: #fff3e0;
+            color: #b76b00;
+        }
+
+        .stock-empty {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .sales-report {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .report-card {
+            background: linear-gradient(135deg, #fff, #faf6f0);
+            border: 1px solid #eee4d9;
+            border-radius: 15px;
+            padding: 24px 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(73,49,47,.07);
+        }
+
+        .report-card h3 {
+            color: #72504b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .report-card p {
+            color: #bd9562;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .sales-chart-container {
+            width: 100%;
+            height: 350px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #fff;
+            border: 1px solid #eee4d9;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(73,49,47,.07);
+        }
+
+        #sales-chart {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .low-stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            background: #fffaf5;
+            border: 1px solid #ead8c9;
+            border-right: 4px solid #b87962;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(73, 49, 47, 0.05);
+            transition: 0.25s ease;
+        }
+
+        .low-stock-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(73, 49, 47, 0.09);
+        }
+
+        .low-stock-item strong {
+            color: #59443b;
+            font-size: 15px;
+        }
+
+        .low-stock-item span {
+            color: #a96f59;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .order-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .order-modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,.2);
+            animation: modalShow .3s ease;
+        }
+
+        .order-modal-content h2 {
+            text-align: center;
+            color: #c49a6c;
+            margin-bottom: 25px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .close-modal:hover {
+            color: #c49a6c;
+        }
+
+        #order-details {
+            line-height: 2.2;
+            color: #444;
+        }
+
+        #order-details p {
+            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                margin: 20px auto;
+                padding: 10px;
+            }
+
+            .product-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .submit-product-button,
+            .form-message {
+                grid-column: 1;
+            }
+
+            .product-form-container,
+            .orders-table-container {
+                padding: 15px;
+            }
+
+            .sales-report {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .sales-report {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LUNORA</h1>
+    <p>پنل مدیریت فروشگاه</p>
+</header>
+
+<main class="admin-container">
+
+    <!-- گزارش فروش -->
+    <section class="admin-section">
+        <h2 class="admin-title">گزارش فروش فروشگاه</h2>
+
+        <div class="sales-report">
+            <div class="report-card">
+                <h3>تعداد کل سفارش‌ها</h3>
+                <p id="total-orders">۰</p>
+            </div>
+
+            <div class="report-card">
+                <h3>مجموع فروش</h3>
+                <p id="total-sales">۰ تومان</p>
+            </div>
+
+            <div class="report-card">
+                <h3>تعداد محصولات</h3>
+                <p id="total-products">۰</p>
+            </div>
+
+            <div class="report-card">
+                <h3>محصولات ناموجود</h3>
+                <p id="out-of-stock">۰</p>
+            </div>
+            <div class="report-card">
+                <h3>محصولات با موجودی کم</h3>
+                <p id="low-stock">۰</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- نمودار فروش -->
+    <section class="admin-section">
+        <h2 class="admin-title">نمودار فروش LUNORA</h2>
+        <div class="sales-chart-container">
+            <canvas id="sales-chart"></canvas>
+        </div>
+    </section>
+
+    <!-- افزودن محصول -->
+    <section class="admin-section">
+        <h2 class="admin-title">افزودن محصول جدید</h2>
+
+        <div class="product-form-container">
+            <form id="product-form" class="product-form">
+
+                <div class="form-group">
+                    <label for="product-name">نام محصول</label>
+                    <input
+                        type="text"
+                        id="product-name"
+                        maxlength="150"
+                        required
+                        placeholder="مثلاً گردنبند نقره‌ای"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="product-category">دسته‌بندی محصول</label>
+                    <select id="product-category" required>
+                        <option value="">انتخاب دسته‌بندی</option>
+                        <option value="1">گردنبند</option>
+                        <option value="2">گوشواره</option>
+                        <option value="3">دستبند</option>
+                        <option value="4">انگشتر</option>
+                        <option value="5">ساعت</option>
+                        <option value="6">کیف</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-price">قیمت محصول (تومان)</label>
+                    <input
+                        type="number"
+                        id="product-price"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="مثلاً 850000"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="product-stock">موجودی محصول</label>
+                    <input
+                        type="number"
+                        id="product-stock"
+                        min="0"
+                        step="1"
+                        required
+                        placeholder="مثلاً 15"
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="product-description">توضیحات محصول</label>
+                    <textarea
+                        id="product-description"
+                        maxlength="500"
+                        placeholder="توضیحات کوتاهی درباره محصول بنویس..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="product-image">آدرس تصویر محصول</label>
+                    <input
+                        type="text"
+                        id="product-image"
+                        maxlength="500"
+                        placeholder="images/silver-necklace.jpg"
+                    >
+                </div>
+
+                <div id="product-message" class="form-message"></div>
+
+                <button
+                    type="submit"
+                    id="submit-product-button"
+                    class="submit-product-button"
+                >
+                    ثبت محصول در فروشگاه
+                </button>
+
+                <button
+                    type="button"
+                    id="cancel-edit-button"
+                    class="submit-product-button cancel-edit-button"
+                    style="display:none;"
+                >
+                    لغو ویرایش
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- مدیریت محصولات -->
+    <section class="admin-section">
+        <h2 class="admin-title">مدیریت محصولات</h2>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="product-search"
+                placeholder="جست‌وجوی محصول بر اساس نام یا دسته‌بندی..."
+            >
+        </div>
+
+        <div class="orders-table-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>شناسه</th>
+                        <th>نام محصول</th>
+                        <th>دسته‌بندی</th>
+                        <th>قیمت</th>
+                        <th>موجودی</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="products-container">
+                    <tr>
+                        <td colspan="6" class="loading-message">
+                            در حال دریافت محصولات...
+                        </td>
+                    </tr>
+
+                <section class="admin-section">
+                <h2 class="admin-title">هشدار موجودی محصولات</h2>
+
+                <div id="low-stock-list">
+                    <p>در حال بررسی موجودی محصولات...</p>
+                </div>
+                </section>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- مدیریت سفارش‌ها -->
+    <section class="admin-section">
+        <h2 class="admin-title">مدیریت سفارش‌ها</h2>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="جست‌وجو بر اساس نام مشتری..."
+            >
+
+            <select id="sort-orders">
+                <option value="newest">جدیدترین سفارش</option>
+                <option value="highest">بیشترین مبلغ</option>
+                <option value="lowest">کمترین مبلغ</option>
+            </select>
+        </div>
+
+        <div class="orders-table-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>شماره سفارش</th>
+                        <th>نام مشتری</th>
+                        <th>شماره تماس</th>
+                        <th>محصول</th>
+                        <th>تعداد</th>
+                        <th>مبلغ کل</th>
+                        <th>تاریخ سفارش</th>
+                        <th>جزئیات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orders-container">
+                    <tr>
+                        <td colspan="8" class="loading-message">
+                            در حال دریافت سفارش‌ها...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- پنجره جزئیات سفارش -->
+<div id="order-modal" class="order-modal">
+    <div class="order-modal-content">
+
+        <button
+            class="close-modal"
+            type="button"
+            onclick="closeOrderDetails()"
+        >×</button>
+
+        <h2>جزئیات سفارش</h2>
+
+        <div id="order-details">
+            در حال دریافت اطلاعات...
+        </div>
+    </div>
+</div>
+
+<script>
+    // =================================
+    // ابزارهای کمکی
+    // =================================
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+        });
+    }
+
+    function formatPrice(value) {
+        return Number(value || 0).toLocaleString("fa-IR") + " تومان";
+    }
+
+    // =================================
+    // اطلاعات عمومی
+    // =================================
+
+    let adminProducts = [];
+    let allOrders = [];
+    let editingProductId = null;
+    let dailySalesData = [];
+
+    const productForm = document.getElementById("product-form");
+    const productMessage = document.getElementById("product-message");
+    const submitProductButton = document.getElementById("submit-product-button");
+    const cancelEditButton = document.getElementById("cancel-edit-button");
+
+    const categoryIDs = {
+        "گردنبند": 1,
+        "گوشواره": 2,
+        "دستبند": 3,
+        "انگشتر": 4,
+        "ساعت": 5,
+        "کیف": 6
+    };
+
+    // =================================
+    // گزارش فروش
+    // =================================
+
+    function updateSalesReport() {
+        // هر سفارش فقط یک بار شمرده می‌شود
+        const uniqueOrders = new Map();
+
+        allOrders.forEach(order => {
+            if (!uniqueOrders.has(String(order.OrderID))) {
+                uniqueOrders.set(String(order.OrderID), order);
+            }
+        });
+
+        const orders = Array.from(uniqueOrders.values());
+
+        document.getElementById("total-orders").textContent =
+            orders.length.toLocaleString("fa-IR");
+
+        const totalSales = orders.reduce(
+            (sum, order) => sum + Number(order.TotalPrice || 0),
+            0
+        );
+
+        document.getElementById("total-sales").textContent =
+            formatPrice(totalSales);
+
+        document.getElementById("total-products").textContent =
+            adminProducts.length.toLocaleString("fa-IR");
+
+        const outOfStock = adminProducts.filter(
+            product => Number(product.Stock) === 0
+        ).length;
+
+        document.getElementById("out-of-stock").textContent =
+            outOfStock.toLocaleString("fa-IR");
+        
+        const lowStock = adminProducts.filter(
+    product => Number(product.Stock) > 0 &&
+               Number(product.Stock) <= 5
+).length;
+
+document.getElementById("low-stock").textContent =
+    lowStock.toLocaleString("fa-IR");
+
+    }
+
+    // =================================
+    // نمودار فروش هفت روز اخیر
+    // =================================
+function drawSalesChart() {
+    const canvas = document.getElementById("sales-chart");
+    if (!canvas) return;
+
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Last 7 days
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        const dateKey = `${year}-${month}-${day}`;
+
+        const report = dailySalesData.find(item =>
+            String(item.SalesDate).slice(0, 10) === dateKey
+        );
+
+        days.push({
+            label: date.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric"
+            }),
+            revenue: report ? Number(report.TotalRevenue) : 0
+        });
+    }
+
+    const maxRevenue = Math.max(
+        ...days.map(day => day.revenue),
+        1
+    );
+
+    const left = 65;
+    const right = width - 25;
+    const top = 35;
+    const bottom = height - 55;
+
+    const chartHeight = bottom - top;
+    const chartWidth = right - left;
+
+    // Background guide lines
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#eee5dc";
+    ctx.fillStyle = "#a18b7c";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + (chartHeight / 4) * i;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+    }
+
+    const gap = chartWidth / 7;
+    const barWidth = Math.min(38, gap * 0.58);
+
+    days.forEach((day, index) => {
+        const x = left + index * gap + (gap - barWidth) / 2;
+
+        const barHeight = day.revenue > 0
+            ? Math.max(5, (day.revenue / maxRevenue) * chartHeight * 0.82)
+            : 0;
+
+        const y = bottom - barHeight;
+
+        if (day.revenue > 0) {
+            const gradient = ctx.createLinearGradient(0, y, 0, bottom);
+
+            gradient.addColorStop(0, "#d9ad88");
+            gradient.addColorStop(1, "#a96f59");
+
+            ctx.fillStyle = gradient;
+
+            ctx.beginPath();
+            ctx.roundRect(x, y, barWidth, barHeight, 8);
+            ctx.fill();
+
+            // Revenue label
+            ctx.fillStyle = "#8c6252";
+            ctx.font = "bold 11px Arial";
+            ctx.textAlign = "center";
+
+            ctx.fillText(
+                day.revenue.toLocaleString("en-US"),
+                x + barWidth / 2,
+                Math.max(top - 8, y - 10)
+            );
+        }
+
+        // English date labels
+        ctx.fillStyle = "#806e64";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            day.label,
+            x + barWidth / 2,
+            height - 22
+        );
+        const lowStockProducts = adminProducts.filter(
+    product => Number(product.Stock) > 0 &&
+               Number(product.Stock) <= 5
+);
+
+const lowStockList = document.getElementById("low-stock-list");
+
+if (lowStockProducts.length === 0) {
+    lowStockList.innerHTML = `
+        <p>تمام محصولات موجودی مناسبی دارند.</p>
+    `;
+} else {
+    lowStockList.innerHTML = lowStockProducts.map(product => `
+        <div class="low-stock-item">
+            <strong>${escapeHTML(product.ProductName)}</strong>
+            <span>${Number(product.Stock)} عدد باقی‌مانده</span>
+        </div>
+    `).join("");
+}
+    });
+}
+    // =================================
+    // مدیریت محصولات
+    // =================================
+
+    function displayAdminProducts() {
+        const container = document.getElementById("products-container");
+
+        const searchValue = document
+            .getElementById("product-search")
+            .value.trim()
+            .toLowerCase();
+
+        const filteredProducts = adminProducts.filter(product => {
+            const name = (product.ProductName || "").toLowerCase();
+            const category = (product.CategoryName || "").toLowerCase();
+
+            return name.includes(searchValue) ||
+                category.includes(searchValue);
+        });
+
+        if (filteredProducts.length === 0) {
+            container.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        محصولی با این مشخصات پیدا نشد.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        container.innerHTML = filteredProducts.map(product => {
+            const stock = Number(product.Stock);
+
+            let stockHTML = "";
+
+            if (stock === 0) {
+                stockHTML = `<span class="stock-badge stock-empty">ناموجود</span>`;
+            } else if (stock <= 5) {
+                stockHTML = `<span class="stock-badge stock-low">موجودی کم (${stock})</span>`;
+            } else {
+                stockHTML = `<span class="stock-badge stock-available">موجود (${stock})</span>`;
+            }
+
+            return `
+                <tr>
+                    <td>${product.ProductID}</td>
+                    <td>${escapeHTML(product.ProductName)}</td>
+                    <td>${escapeHTML(product.CategoryName)}</td>
+                    <td>${formatPrice(product.Price)}</td>
+                    <td>${stockHTML}</td>
+                    <td>
+                        <button
+                            type="button"
+                            class="action-button"
+                            onclick="editAdminProduct(${Number(product.ProductID)})"
+                        >
+                            ویرایش
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button delete-button"
+                            onclick="deleteAdminProduct(${Number(product.ProductID)})"
+                        >
+                            حذف
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    async function loadAdminProducts() {
+        const container = document.getElementById("products-container");
+
+        try {
+            const response = await fetch("/api/products");
+
+            if (!response.ok) {
+                throw new Error("خطا در دریافت محصولات");
+            }
+
+            adminProducts = await response.json();
+
+            updateSalesReport();
+            displayAdminProducts();
+
+        } catch (error) {
+            console.error(error);
+
+            container.innerHTML = `
+                <tr>
+                    <td colspan="6" class="error-message">
+                        خطا در دریافت محصولات
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    function editAdminProduct(productID) {
+        const product = adminProducts.find(
+            item => Number(item.ProductID) === Number(productID)
+        );
+
+        if (!product) {
+            alert("محصول پیدا نشد.");
+            return;
+        }
+
+        editingProductId = productID;
+
+        document.getElementById("product-name").value =
+            product.ProductName || "";
+
+        document.getElementById("product-category").value =
+            categoryIDs[product.CategoryName] || "";
+
+        document.getElementById("product-price").value =
+            product.Price;
+
+        document.getElementById("product-stock").value =
+            product.Stock;
+
+        document.getElementById("product-description").value =
+            product.Description || "";
+
+        document.getElementById("product-image").value =
+            product.ImageURL || "";
+
+        submitProductButton.textContent = "ذخیره تغییرات";
+        cancelEditButton.style.display = "block";
+        productMessage.style.display = "none";
+
+        productForm.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    async function deleteAdminProduct(productID) {
+        const product = adminProducts.find(
+            item => Number(item.ProductID) === Number(productID)
+        );
+
+        if (!product) {
+            alert("محصول پیدا نشد.");
+            return;
+        }
+
+        const confirmed = confirm(
+            `آیا مطمئنی می‌خواهی محصول «${product.ProductName}» حذف شود؟`
+        );
+
+        if (!confirmed) return;
+
+        try {
+            const response = await fetch(`/api/products/${productID}`, {
+                method: "DELETE"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "حذف محصول انجام نشد."
+                );
+            }
+
+            alert(result.message || "محصول حذف شد.");
+
+            if (Number(editingProductId) === Number(productID)) {
+                editingProductId = null;
+                productForm.reset();
+                submitProductButton.textContent = "ثبت محصول در فروشگاه";
+                cancelEditButton.style.display = "none";
+            }
+
+            await loadAdminProducts();
+
+        } catch (error) {
+            alert(error.message);
+            console.error(error);
+        }
+    }
+
+    // لغو ویرایش
+    cancelEditButton.addEventListener("click", () => {
+        editingProductId = null;
+        productForm.reset();
+
+        submitProductButton.textContent = "ثبت محصول در فروشگاه";
+        cancelEditButton.style.display = "none";
+        productMessage.style.display = "none";
+    });
+
+    // ثبت محصول جدید یا ذخیره ویرایش
+    productForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const product = {
+            ProductName: document.getElementById("product-name").value.trim(),
+            Description: document.getElementById("product-description").value.trim(),
+            Price: Number(document.getElementById("product-price").value),
+            Stock: Number(document.getElementById("product-stock").value),
+            ImageURL: document.getElementById("product-image").value.trim(),
+            CategoryID: Number(document.getElementById("product-category").value)
+        };
+
+        productMessage.style.display = "none";
+
+        if (
+            !product.ProductName ||
+            !product.CategoryID ||
+            !Number.isFinite(product.Price) ||
+            product.Price <= 0 ||
+            !Number.isInteger(product.Stock) ||
+            product.Stock < 0
+        ) {
+            productMessage.textContent =
+                "لطفاً اطلاعات محصول را درست وارد کن.";
+
+            productMessage.className =
+                "form-message form-error-message";
+
+            productMessage.style.display = "block";
+            return;
+        }
+
+        submitProductButton.disabled = true;
+        submitProductButton.textContent = "در حال ذخیره...";
+
+        try {
+            const isEditing = editingProductId !== null;
+
+            const url = isEditing
+                ? `/api/products/${editingProductId}`
+                : "/api/products";
+
+            const response = await fetch(url, {
+                method: isEditing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "عملیات انجام نشد."
+                );
+            }
+
+            productMessage.textContent =
+                result.message || "عملیات با موفقیت انجام شد.";
+
+            productMessage.className =
+                "form-message success-message";
+
+            productMessage.style.display = "block";
+
+            productForm.reset();
+            editingProductId = null;
+            cancelEditButton.style.display = "none";
+
+            await loadAdminProducts();
+
+        } catch (error) {
+            console.error(error);
+
+            productMessage.textContent =
+                error.message || "خطا در ارتباط با سرور.";
+
+            productMessage.className =
+                "form-message form-error-message";
+
+            productMessage.style.display = "block";
+
+        } finally {
+            submitProductButton.disabled = false;
+            submitProductButton.textContent =
+                "ثبت محصول در فروشگاه";
+        }
+    });
+
+    document
+        .getElementById("product-search")
+        .addEventListener("input", displayAdminProducts);
+
+    // =================================
+    // مدیریت سفارش‌ها
+    // =================================
+
+    async function loadOrders() {
+        const ordersContainer = document.getElementById("orders-container");
+
+        try {
+            const response = await fetch("/api/orders");
+
+            if (!response.ok) {
+                throw new Error("خطا در دریافت سفارش‌ها");
+            }
+
+            allOrders = await response.json();
+
+            updateSalesReport();
+            drawSalesChart();
+            filterAndSortOrders();
+
+        } catch (error) {
+            console.error(error);
+
+            ordersContainer.innerHTML = `
+                <tr>
+                    <td colspan="8" class="error-message">
+                        خطا در دریافت سفارش‌ها
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    function displayOrders(orders) {
+        const ordersContainer = document.getElementById("orders-container");
+
+        if (orders.length === 0) {
+            ordersContainer.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        سفارشی پیدا نشد.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        ordersContainer.innerHTML = orders.map(order => `
+            <tr>
+                <td>${order.OrderID}</td>
+                <td>${escapeHTML(order.FullName)}</td>
+                <td>${escapeHTML(order.Phone)}</td>
+                <td>${escapeHTML(order.ProductName || "نامشخص")}</td>
+                <td>${Number(order.Quantity || 0).toLocaleString("fa-IR")}</td>
+                <td>${formatPrice(order.TotalPrice)}</td>
+                <td>
+                    ${new Date(order.OrderDate).toLocaleDateString("fa-IR")}
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="action-button"
+                        onclick="showOrderDetails(${Number(order.OrderID)})"
+                    >
+                        مشاهده
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    // نمایش جزئیات همه محصولات یک سفارش
+    function showOrderDetails(orderID) {
+        const orderItems = allOrders.filter(
+            item => Number(item.OrderID) === Number(orderID)
+        );
+
+        if (orderItems.length === 0) {
+            alert("سفارش پیدا نشد!");
+            return;
+        }
+
+        const order = orderItems[0];
+        const orderDetails = document.getElementById("order-details");
+        const modal = document.getElementById("order-modal");
+
+        const productsHTML = orderItems.map(item => `
+            <p>
+                <strong>محصول:</strong>
+                ${escapeHTML(item.ProductName || "نامشخص")}
+                <br>
+                <strong>تعداد:</strong>
+                ${Number(item.Quantity || 0).toLocaleString("fa-IR")}
+                <br>
+                <strong>قیمت واحد:</strong>
+                ${formatPrice(item.UnitPrice)}
+            </p>
+        `).join("");
+
+        orderDetails.innerHTML = `
+            <p>
+                <strong>شماره سفارش:</strong>
+                ${order.OrderID}
+            </p>
+
+            <p>
+                <strong>نام مشتری:</strong>
+                ${escapeHTML(order.FullName)}
+            </p>
+
+            <p>
+                <strong>ایمیل:</strong>
+                ${escapeHTML(order.Email)}
+            </p>
+
+            <p>
+                <strong>شماره تماس:</strong>
+                ${escapeHTML(order.Phone)}
+            </p>
+
+            <h3>محصولات سفارش</h3>
+            ${productsHTML}
+
+            <p>
+                <strong>مبلغ کل سفارش:</strong>
+                ${formatPrice(order.TotalPrice)}
+            </p>
+
+            <p>
+                <strong>تاریخ سفارش:</strong>
+                ${new Date(order.OrderDate).toLocaleDateString("fa-IR")}
+            </p>
+        `;
+
+        modal.style.display = "flex";
+    }
+
+    function closeOrderDetails() {
+        document.getElementById("order-modal").style.display = "none";
+    }
+
+    // بستن پنجره با کلیک روی فضای تاریک
+    document.getElementById("order-modal").addEventListener("click", event => {
+        if (event.target.id === "order-modal") {
+            closeOrderDetails();
+        }
+    });
+
+    function filterAndSortOrders() {
+        const searchValue = document
+            .getElementById("search-input")
+            .value.trim()
+            .toLowerCase();
+
+        const sortValue = document.getElementById("sort-orders").value;
+
+        // در جدول، هر ردیف نماینده یک محصول از سفارش است
+        let filteredOrders = allOrders.filter(order =>
+            (order.FullName || "").toLowerCase().includes(searchValue)
+        );
+
+        if (sortValue === "highest") {
+            filteredOrders.sort(
+                (a, b) => Number(b.TotalPrice) - Number(a.TotalPrice)
+            );
+        } else if (sortValue === "lowest") {
+            filteredOrders.sort(
+                (a, b) => Number(a.TotalPrice) - Number(b.TotalPrice)
+            );
+        } else {
+            filteredOrders.sort(
+                (a, b) =>
+                    new Date(b.OrderDate) - new Date(a.OrderDate)
+            );
+        }
+
+        displayOrders(filteredOrders);
+    }
+
+    document
+        .getElementById("search-input")
+        .addEventListener("input", filterAndSortOrders);
+
+    document
+        .getElementById("sort-orders")
+        .addEventListener("change", filterAndSortOrders);
+
+    // =================================
+    // شروع برنامه
+    // =================================
+
+    async function loadDailySales() {
+    try {
+        const response = await fetch("/api/reports/daily-sales");
+
+        if (!response.ok) {
+            throw new Error("خطا در دریافت گزارش فروش");
+        }
+
+        dailySalesData = await response.json();
+
+        drawSalesChart();
+
+    } catch (error) {
+        console.error("Daily sales error:", error);
+    }
+}
+    async function initializeAdminPanel() {
+        Promise.all([
+        loadAdminProducts(),
+        loadOrders(),
+        loadDailySales()
+    ]);
+
+        drawSalesChart();
+    }
+
+    initializeAdminPanel();
+
+    // رسم مجدد نمودار هنگام تغییر اندازه صفحه
+    window.addEventListener("resize", drawSalesChart);
+</script>
+
+</body>
+</html>

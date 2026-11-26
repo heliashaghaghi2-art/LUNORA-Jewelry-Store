@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNORA | فروشگاه اکسسوری</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">LUNORA<span></span></div>
+
+        <nav>
+        <a href="#home">صفحه اصلی</a>
+        <a href="#products">محصولات</a>
+        <a href="#about">درباره ما</a>
+        <a href="admin.html">پنل مدیریت</a>
+        </nav>
+
+        <button class="cart" id="cart-button">
+            🛍️ سبد خرید
+            <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">زیبایی در جزئیات است</p>
+
+            <h1>
+                استایل تو،
+                <br>
+                <span>امضای توست.</span>
+            </h1>
+
+            <p class="hero-description">
+                خاص باش، متفاوت بدرخش.
+                مجموعه‌ای از زیباترین اکسسوری‌ها برای تو.
+            </p>
+
+            <a href="#products" class="hero-button">
+                مشاهده محصولات
+            </a>
+        </div>
+        
+                <div class="hero-image">
+            <img
+                src="images/hero.png"
+                alt="مجموعه اکسسوری‌های لوکس LUNORA"
+            >
+        </div>
+
+    </section>
+
+    <!-- Products -->
+
+    <!-- Products -->
+    <section class="products-section" id="products">
+
+        <div class="section-title">
+            <p>COLLECTION</p>
+            <h2>محصولات منتخب</h2>
+            <span>زیبایی‌هایی که برای تو انتخاب شده‌اند</span>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <p>در حال دریافت محصولات...</p>
+        </div>
+
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+
+        <div class="cart-modal-content">
+
+            <div class="cart-header">
+                <h2>سبد خرید من</h2>
+
+                <button id="close-cart" class="close-cart">
+                    ✕
+                </button>
+            </div>
+
+            <div id="cart-items">
+                <p class="empty-cart">سبد خرید شما خالی است.</p>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>مجموع خرید:</span>
+                    <strong id="cart-total">۰ تومان</strong>
+                </div>
+
+                <button class="checkout-button" id="checkout-button">
+                    ادامه خرید
+                </button>
+            </div>
+
+            <!-- Customer Form -->
+            <form id="customer-form" hidden>
+
+                <h3>اطلاعات مشتری</h3>
+
+                <div class="form-group">
+                    <label for="customer-name">
+                        نام و نام خانوادگی
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        name="FullName"
+                        placeholder="نام کامل خود را وارد کنید"
+                        required
+                        maxlength="150"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-email">
+                        ایمیل
+                    </label>
+
+                    <input
+                        type="email"
+                        id="customer-email"
+                        name="Email"
+                        placeholder="example@email.com"
+                        maxlength="150"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-phone">
+                        شماره تلفن
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        name="Phone"
+                        placeholder="شماره تماس خود را وارد کنید"
+                        maxlength="20"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="checkout-button"
+                    id="submit-order-button"
+                >
+                    ثبت نهایی سفارش
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <h2>درباره LUNORA</h2>
+
+        <p>
+            ما در LUNORA باور داریم که جزئیات کوچک،
+            تفاوت‌های بزرگ می‌سازند.
+            هدف ما ارائه اکسسوری‌هایی خاص برای استایل توست.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 LUNORA - تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
